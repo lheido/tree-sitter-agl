@@ -79,9 +79,9 @@ static const char * const ts_symbol_names[] = {
   [sym_comment] = "comment",
   [anon_sym_module] = "module",
   [anon_sym_import] = "import",
-  [anon_sym_LBRACE] = "{",
-  [anon_sym_RBRACE] = "}",
-  [anon_sym_COMMA] = ",",
+  [anon_sym_LBRACE] = "brace_open",
+  [anon_sym_RBRACE] = "brace_close",
+  [anon_sym_COMMA] = "comma",
   [anon_sym_feature] = "feature",
   [anon_sym_state] = "state",
   [anon_sym_query] = "query",
@@ -96,7 +96,7 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_impl] = "impl",
   [anon_sym_public] = "public",
   [anon_sym_private] = "private",
-  [anon_sym_DOT] = ".",
+  [anon_sym_DOT] = "dot",
   [anon_sym_DQUOTE] = "\"",
   [aux_sym_string_token1] = "string_token1",
   [sym_source_file] = "source_file",
@@ -206,15 +206,15 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
   },
   [anon_sym_LBRACE] = {
     .visible = true,
-    .named = false,
+    .named = true,
   },
   [anon_sym_RBRACE] = {
     .visible = true,
-    .named = false,
+    .named = true,
   },
   [anon_sym_COMMA] = {
     .visible = true,
-    .named = false,
+    .named = true,
   },
   [anon_sym_feature] = {
     .visible = true,
@@ -274,7 +274,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
   },
   [anon_sym_DOT] = {
     .visible = true,
-    .named = false,
+    .named = true,
   },
   [anon_sym_DQUOTE] = {
     .visible = true,

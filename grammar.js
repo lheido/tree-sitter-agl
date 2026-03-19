@@ -54,14 +54,18 @@ export default grammar({
     grouped_import: ($) =>
       seq(
         "import",
-        "{",
+        alias("{", $.brace_open),
         field("members", $.import_members),
-        "}",
+        alias("}", $.brace_close),
         field("path", $.qualified_name),
       ),
 
     import_members: ($) =>
-      seq($.import_member, repeat(seq(",", $.import_member)), optional(",")),
+      seq(
+        $.import_member,
+        repeat(seq(alias(",", $.comma), $.import_member)),
+        optional(alias(",", $.comma)),
+      ),
 
     import_member: ($) => field("name", $.identifier),
 
@@ -74,9 +78,9 @@ export default grammar({
         optional(field("visibility", $.visibility_modifier)),
         "feature",
         field("name", $.identifier),
-        "{",
+        alias("{", $.brace_open),
         repeat($.feature_member),
-        "}",
+        alias("}", $.brace_close),
       ),
 
     feature_member: ($) =>
@@ -108,9 +112,9 @@ export default grammar({
         optional(field("visibility", $.visibility_modifier)),
         "query",
         field("name", $.identifier),
-        "{",
+        alias("{", $.brace_open),
         repeat($.relation_clause),
-        "}",
+        alias("}", $.brace_close),
       ),
 
     // -------------------------------------------------------------------------
@@ -122,9 +126,9 @@ export default grammar({
         optional(field("visibility", $.visibility_modifier)),
         "action",
         field("name", $.identifier),
-        "{",
+        alias("{", $.brace_open),
         repeat($.relation_clause),
-        "}",
+        alias("}", $.brace_close),
       ),
 
     // -------------------------------------------------------------------------
@@ -136,9 +140,9 @@ export default grammar({
         optional(field("visibility", $.visibility_modifier)),
         "effect",
         field("name", $.identifier),
-        "{",
+        alias("{", $.brace_open),
         repeat($.relation_clause),
-        "}",
+        alias("}", $.brace_close),
       ),
 
     // -------------------------------------------------------------------------
@@ -150,9 +154,9 @@ export default grammar({
         optional(field("visibility", $.visibility_modifier)),
         "view",
         field("name", $.identifier),
-        "{",
+        alias("{", $.brace_open),
         repeat($.relation_clause),
-        "}",
+        alias("}", $.brace_close),
       ),
 
     // -------------------------------------------------------------------------
@@ -192,7 +196,8 @@ export default grammar({
 
     name_ref: ($) => $.qualified_name,
 
-    qualified_name: ($) => seq($.identifier, repeat(seq(".", $.identifier))),
+    qualified_name: ($) =>
+      seq($.identifier, repeat(seq(alias(".", $.dot), $.identifier))),
 
     // -------------------------------------------------------------------------
     // Primitives
