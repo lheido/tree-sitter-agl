@@ -7,11 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/tree-sitter/tree-sitter-agl.git"
   },
-  "funding": "",
   "license": "MIT",
   "author": {
-    "name": "lheido",
-    "url": ""
+    "name": "lheido"
   },
   "main": "bindings/node",
   "types": "bindings/node",
