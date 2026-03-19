@@ -1,0 +1,41 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "agl",
+      "camelcase": "Agl",
+      "title": "Agl",
+      "scope": "source.agl",
+      "file-types": [
+        "agl"
+      ],
+      "injection-regex": "^agl$",
+      "class-name": "TreeSitterAgl"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Agl grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "lheido",
+        "url": ""
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-agl",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
