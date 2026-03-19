@@ -10,8 +10,196 @@
 export default grammar({
   name: "agl",
 
+  extras: ($) => [/\s/, $.comment],
+
+  word: ($) => $.identifier,
+
   rules: {
-    // TODO: add the actual grammar rules
-    source_file: $ => "hello"
-  }
+    source_file: ($) =>
+      repeat(
+        choice(
+          $.module_declaration,
+          $.import_declaration,
+          $.feature_declaration,
+          $.impl_declaration,
+        ),
+      ),
+
+    // -------------------------------------------------------------------------
+    // Comments
+    // -------------------------------------------------------------------------
+
+    comment: ($) =>
+      token(
+        choice(
+          seq("//", /[^\r\n]*/),
+          seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"),
+        ),
+      ),
+
+    // -------------------------------------------------------------------------
+    // Module declaration
+    // -------------------------------------------------------------------------
+
+    module_declaration: ($) => seq("module", field("name", $.identifier)),
+
+    // -------------------------------------------------------------------------
+    // Import declaration
+    // -------------------------------------------------------------------------
+
+    import_declaration: ($) => choice($.simple_import, $.grouped_import),
+
+    simple_import: ($) => seq("import", field("path", $.qualified_name)),
+
+    grouped_import: ($) =>
+      seq(
+        "import",
+        "{",
+        field("members", $.import_members),
+        "}",
+        field("path", $.qualified_name),
+      ),
+
+    import_members: ($) =>
+      seq($.import_member, repeat(seq(",", $.import_member)), optional(",")),
+
+    import_member: ($) => field("name", $.identifier),
+
+    // -------------------------------------------------------------------------
+    // Feature declaration
+    // -------------------------------------------------------------------------
+
+    feature_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "feature",
+        field("name", $.identifier),
+        "{",
+        repeat($.feature_member),
+        "}",
+      ),
+
+    feature_member: ($) =>
+      choice(
+        $.state_declaration,
+        $.query_declaration,
+        $.action_declaration,
+        $.effect_declaration,
+        $.view_declaration,
+      ),
+
+    // -------------------------------------------------------------------------
+    // State declaration
+    // -------------------------------------------------------------------------
+
+    state_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "state",
+        field("name", $.identifier),
+      ),
+
+    // -------------------------------------------------------------------------
+    // Query declaration
+    // -------------------------------------------------------------------------
+
+    query_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "query",
+        field("name", $.identifier),
+        "{",
+        repeat($.relation_clause),
+        "}",
+      ),
+
+    // -------------------------------------------------------------------------
+    // Action declaration
+    // -------------------------------------------------------------------------
+
+    action_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "action",
+        field("name", $.identifier),
+        "{",
+        repeat($.relation_clause),
+        "}",
+      ),
+
+    // -------------------------------------------------------------------------
+    // Effect declaration
+    // -------------------------------------------------------------------------
+
+    effect_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "effect",
+        field("name", $.identifier),
+        "{",
+        repeat($.relation_clause),
+        "}",
+      ),
+
+    // -------------------------------------------------------------------------
+    // View declaration
+    // -------------------------------------------------------------------------
+
+    view_declaration: ($) =>
+      seq(
+        optional(field("visibility", $.visibility_modifier)),
+        "view",
+        field("name", $.identifier),
+        "{",
+        repeat($.relation_clause),
+        "}",
+      ),
+
+    // -------------------------------------------------------------------------
+    // Relation clauses
+    // -------------------------------------------------------------------------
+
+    relation_clause: ($) =>
+      seq(field("relation", $.relation_kind), field("target", $.name_ref)),
+
+    relation_kind: ($) =>
+      choice("reads", "updates", "uses", "dispatches", "triggers"),
+
+    // -------------------------------------------------------------------------
+    // Impl declaration
+    // -------------------------------------------------------------------------
+
+    impl_declaration: ($) =>
+      seq(
+        "impl",
+        field("target_kind", $.impl_target_kind),
+        field("target", $.qualified_name),
+        field("path", $.string),
+      ),
+
+    impl_target_kind: ($) =>
+      choice("state", "query", "action", "effect", "view"),
+
+    // -------------------------------------------------------------------------
+    // Visibility modifier
+    // -------------------------------------------------------------------------
+
+    visibility_modifier: ($) => choice("public", "private"),
+
+    // -------------------------------------------------------------------------
+    // Name references
+    // -------------------------------------------------------------------------
+
+    name_ref: ($) => $.qualified_name,
+
+    qualified_name: ($) => seq($.identifier, repeat(seq(".", $.identifier))),
+
+    // -------------------------------------------------------------------------
+    // Primitives
+    // -------------------------------------------------------------------------
+
+    identifier: ($) => /[A-Za-z_][A-Za-z0-9_]*/,
+
+    string: ($) => seq('"', /[^"]*/, '"'),
+  },
 });
