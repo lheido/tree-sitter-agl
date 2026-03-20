@@ -120,6 +120,23 @@
           "value": "import"
         },
         {
+          "type": "FIELD",
+          "name": "path",
+          "content": {
+            "type": "SYMBOL",
+            "name": "qualified_name"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "."
+          },
+          "named": true,
+          "value": "dot"
+        },
+        {
           "type": "ALIAS",
           "content": {
             "type": "STRING",
@@ -144,14 +161,6 @@
           },
           "named": true,
           "value": "brace_close"
-        },
-        {
-          "type": "FIELD",
-          "name": "path",
-          "content": {
-            "type": "SYMBOL",
-            "name": "qualified_name"
-          }
         }
       ]
     },
@@ -741,7 +750,11 @@
       "name": "comment"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "qualified_name"
+    ]
+  ],
   "precedences": [],
   "externals": [],
   "inline": [],

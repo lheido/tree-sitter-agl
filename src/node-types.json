@@ -198,6 +198,10 @@
         {
           "type": "brace_open",
           "named": true
+        },
+        {
+          "type": "dot",
+          "named": true
         }
       ]
     }

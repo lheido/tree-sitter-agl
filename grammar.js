@@ -14,6 +14,8 @@ export default grammar({
 
   word: ($) => $.identifier,
 
+  conflicts: ($) => [[$.qualified_name]],
+
   rules: {
     source_file: ($) =>
       repeat(
@@ -54,10 +56,11 @@ export default grammar({
     grouped_import: ($) =>
       seq(
         "import",
+        field("path", $.qualified_name),
+        alias(".", $.dot),
         alias("{", $.brace_open),
         field("members", $.import_members),
         alias("}", $.brace_close),
-        field("path", $.qualified_name),
       ),
 
     import_members: ($) =>
